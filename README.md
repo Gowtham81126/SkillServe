@@ -101,8 +101,6 @@ _Add your SkillServe application screenshots here._
 
 Developed by **Gowtham**
 
-Pre-final year student at an Anna University affiliated college · 2026
-
 ---
 
 ⭐ If you like this project, don't forget to star the repository!
