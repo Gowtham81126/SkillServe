@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillServe — Peer-to-Peer Services Marketplace</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" type="image/png" href="public/app%20icon.png">
+<link rel="apple-touch-icon" href="public/app%20icon.png">
+</head>
+<body>
+<div id="app">
+  <!-- LANDING LAYOUT -->
+  <div id="landing-view" class="landing-view hidden"></div>
+
+  <!-- ABOUT LAYOUT -->
+  <div id="about-view" class="about-view hidden"></div>
+
+  <!-- AUTH LAYOUT -->
+  <div id="auth-view" class="auth-layout hidden"></div>
+
+  <!-- APP LAYOUT -->
+  <div id="app-view" class="app-layout hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <a class="brand-logo" href="#/landing" title="Back to landing"><img src="public/app%20icon.png" alt="SkillServe"></a>
+        <div>
+          <div class="brand-name">SkillServe</div>
+          <div class="brand-tag">Services Marketplace</div>
+        </div>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="sidebar-footer">
+        <button class="btn btn-ghost btn-block" id="btn-reset-demo">↺ Reset Demo Data</button>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-only" id="btn-menu">☰</button>
+        <div class="topbar-search">
+          <input type="text" id="global-search" placeholder="Search freelancers, projects, skills…">
+        </div>
+        <div class="topbar-actions">
+          <div class="role-switch" id="role-switch" title="Switch active mode">
+            <button class="role-btn" data-role="client">Client</button>
+            <button class="role-btn" data-role="freelancer">Freelancer</button>
+          </div>
+          <button class="icon-btn" id="btn-notifications" title="Notifications">🔔<span class="notif-dot hidden" id="notif-dot"></span></button>
+          <div class="avatar-wrap" id="avatar-wrap"></div>
+        </div>
+      </header>
+      <main class="content" id="content"></main>
+    </div>
+  </div>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+
+<script src="js/util.js"></script>
+<script src="js/db.js"></script>
+<script src="js/seed.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/match.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/router.js"></script>
+<script src="js/views/dashboard.js"></script>
+<script src="js/views/discover.js"></script>
+<script src="js/views/projects.js"></script>
+<script src="js/views/microtasks.js"></script>
+<script src="js/views/post.js"></script>
+<script src="js/views/myrequirements.js"></script>
+<script src="js/views/collaborate.js"></script>
+<script src="js/views/messages.js"></script>
+<script src="js/views/myprojects.js"></script>
+<script src="js/views/reviews.js"></script>
+<script src="js/views/notifications.js"></script>
+<script src="js/views/profile.js"></script>
+<script src="js/views/settings.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
