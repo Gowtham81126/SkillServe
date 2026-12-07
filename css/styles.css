@@ -411,7 +411,18 @@ tbody tr:hover{background:var(--surface-2)}
 .about .landing-section{padding:44px 0}
 .about .landing-founder{margin-top:6px}
 .about-founder-photo{object-fit:cover;padding:0}
-@media(max-width:900px){.about-nav-links{display:none}.about-hero{padding-top:32px}.landing-hero{grid-template-columns:1fr;padding-top:28px}.landing-nav-links{display:none}}
+.contact-view{min-height:100vh;background:#eff6ff;background-image:radial-gradient(rgba(2,132,199,.08) 1px,transparent 1px),linear-gradient(135deg,#f0f9ff,#e0f2fe 55%,#eef2ff);background-size:22px 22px,100% 100%;color:var(--text)}
+.landing-nav-right{display:flex;align-items:center;gap:12px}
+.landing-nav-extra{display:flex;gap:12px;align-items:center}
+.landing-founder-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.contact-info{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.contact-info-row{display:flex;gap:12px;align-items:flex-start}
+.contact-info-ico{width:38px;height:38px;border-radius:11px;background:#e0f2fe;display:grid;place-items:center;font-size:16px;flex-shrink:0}
+.contact-info-row b{display:block;font-size:13.5px}
+.contact-info-row span,.contact-info-row a{font-size:13px;color:var(--text-2)}
+.contact-info-row a:hover{color:#0284c7}
+.contact-form-hint{font-size:12px;color:var(--text-3);margin-top:10px;text-align:center}
+@media(max-width:900px){.about-nav-links{display:none}.about-hero{padding-top:32px}.landing-hero{grid-template-columns:1fr;padding-top:28px}.landing-nav-links,.landing-nav-extra{display:none}}
 
 /* ---------- RESPONSIVE ---------- */
 @media(max-width:1024px){

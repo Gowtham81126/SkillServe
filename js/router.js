@@ -26,13 +26,16 @@ const Router = {
     const isAuth = ["/login", "/register", "/forgot", "/demo"].includes(route);
     const isLanding = route === "/landing";
     const isAbout = route === "/about";
+    const isContact = route === "/contact";
     const showLanding = isLanding || (!u && !isAuth);
-    document.getElementById("app-view").classList.toggle("hidden", !u || isAuth || isLanding || isAbout);
-    document.getElementById("auth-view").classList.toggle("hidden", !!u || !isAuth || isLanding || isAbout);
-    document.getElementById("landing-view").classList.toggle("hidden", !showLanding || isAbout);
+    document.getElementById("app-view").classList.toggle("hidden", !u || isAuth || isLanding || isAbout || isContact);
+    document.getElementById("auth-view").classList.toggle("hidden", !!u || !isAuth || isLanding || isAbout || isContact);
+    document.getElementById("landing-view").classList.toggle("hidden", !showLanding || isAbout || isContact);
     document.getElementById("about-view").classList.toggle("hidden", !isAbout);
+    document.getElementById("contact-view").classList.toggle("hidden", !isContact);
     if (isLanding) { this.renderLanding(); return; }
     if (isAbout) { this.renderAbout(); return; }
+    if (isContact) { this.renderContact(); return; }
     if (!u) {
       if (isAuth) {
         Auth.view = route === "/register" ? "register" : route === "/forgot" ? "forgot" : route === "/demo" ? "demo" : "login";
@@ -80,10 +83,10 @@ const Router = {
       <div class="landing">
         <nav class="landing-nav">
           <div class="brand"><div class="brand-logo"><img src="public/app%20icon.png" alt="SkillServe"></div><div><div class="brand-name">SkillServe</div><div class="brand-tag">Services Marketplace</div></div></div>
-          <div class="landing-nav-links">
-            <a href="javascript:void(0)" data-scroll="landing-features">Features</a><a href="javascript:void(0)" data-scroll="landing-how">How it works</a><a href="javascript:void(0)" data-scroll="landing-demo">Demo</a><a href="#/about">About</a>
+          <div class="landing-nav-right">
+            <div class="landing-nav-extra"><a href="#/about" class="btn btn-ghost">About</a><a href="#/contact" class="btn btn-ghost">Contact</a></div>
+            <div class="flex gap-2"><a href="#/login" class="btn btn-ghost" data-auth="login">Sign in</a><a href="#/register" class="btn btn-primary" data-auth="register">Get started</a></div>
           </div>
-          <div class="flex gap-2"><a href="#/login" class="btn btn-ghost" data-auth="login">Sign in</a><a href="#/register" class="btn btn-primary" data-auth="register">Get started</a></div>
         </nav>
         <header class="landing-hero">
           <div class="landing-hero-copy">
@@ -128,7 +131,7 @@ const Router = {
             ${demos.map(u => `<div class="landing-demo-card">${U.avatar(u)}<div><b>${U.escape(u.name)}</b><div class="ic-meta">${U.escape(u.title || u.email)}</div></div><button class="btn btn-sm btn-outline" data-demo-login="${u.id}">Open</button></div>`).join("")}
           </div>
         </section>
-        <footer class="landing-footer"><div>© ${new Date().getFullYear()} SkillServe</div><div class="flex gap-2"><a href="#/login">Sign in</a><a href="#/register">Create account</a></div></footer>
+        <footer class="landing-footer"><div>© ${new Date().getFullYear()} SkillServe</div><div class="flex gap-2"><a href="#/about">About</a><a href="#/contact">Contact</a><a href="#/login">Sign in</a><a href="#/register">Create account</a></div></footer>
       </div>`;
     root.querySelectorAll("[data-auth]").forEach(a => a.onclick = () => { location.hash = "#/" + a.dataset.auth; });
     root.querySelectorAll("[data-demo-login]").forEach(b => b.onclick = () => Auth.login(b.dataset.demoLogin));
@@ -142,14 +145,14 @@ const Router = {
       <div class="about">
         <nav class="about-nav">
           <a class="brand" href="#/landing"><div class="brand-logo"><img src="public/app%20icon.png" alt="SkillServe"></div><div><div class="brand-name">SkillServe</div><div class="brand-tag">Services Marketplace</div></div></a>
-          <div class="about-nav-links"><a href="#/landing">Home</a><a href="#/about" class="active">About</a></div>
-          <div class="flex gap-2">${u ? `<a href="#/dashboard" class="btn btn-primary">Open app</a>` : `<a href="#/login" class="btn btn-ghost">Sign in</a><a href="#/register" class="btn btn-primary">Get started</a>`}</div>
+          <div class="about-nav-links"><a href="#/landing">Home</a><a href="#/about" class="active">About</a><a href="#/contact">Contact</a></div>
+          <div class="flex gap-2">${u ? "" : `<a href="#/login" class="btn btn-ghost">Sign in</a><a href="#/register" class="btn btn-primary">Get started</a>`}</div>
         </nav>
         <header class="about-hero">
           <span class="landing-badge">About SkillServe</span>
           <h1>Built for cleaner freelance work</h1>
           <p>SkillServe is a peer-to-peer services marketplace that keeps requirements, microtasks, proposals, milestones, messaging, reviews and collaborative projects in one focused workspace.</p>
-          <div class="flex gap-2 wrap mt-3">${u ? `<a href="#/dashboard" class="btn btn-primary btn-lg">Open app</a>` : `<a href="#/register" class="btn btn-primary btn-lg">Create free account</a><a href="#/demo" class="btn btn-outline btn-lg">Explore demo</a>`}</div>
+          <div class="flex gap-2 wrap mt-3">${u ? "" : `<a href="#/register" class="btn btn-primary btn-lg">Create free account</a><a href="#/demo" class="btn btn-outline btn-lg">Explore demo</a>`}</div>
         </header>
         <section class="landing-section">
           <div class="landing-section-head"><span class="landing-kicker">Why we built it</span><h2>The problem & solution</h2></div>
@@ -181,12 +184,65 @@ const Router = {
               <span class="landing-kicker">Built by Gowtham S</span>
               <h3>Pre-final year student · Anna University affiliated college · 2026</h3>
               <p>SkillServe was designed, developed, and deployed by Gowtham S — driven by a passion for building accessible marketplace tools through clean, practical technology.</p>
-              <a class="btn btn-primary" href="https://www.linkedin.com/in/gowtham81126/" target="_blank" rel="noopener">Get in touch · LinkedIn</a>
+              <div class="landing-founder-actions"><a class="btn btn-primary" href="#/contact">Get in touch</a><a class="btn btn-outline" href="https://www.linkedin.com/in/gowtham81126/" target="_blank" rel="noopener">LinkedIn</a></div>
             </div>
           </div>
         </section>
-        <footer class="landing-footer"><div>© ${new Date().getFullYear()} SkillServe</div><div class="flex gap-2"><a href="#/landing">Home</a><a href="#/login">Sign in</a></div></footer>
+        <footer class="landing-footer"><div>© ${new Date().getFullYear()} SkillServe</div><div class="flex gap-2"><a href="#/landing">Home</a><a href="#/login">Sign in</a><a href="#/contact">Contact</a></div></footer>
       </div>`;
+  },
+
+  renderContact() {
+    const root = document.getElementById("contact-view");
+    const u = Auth.currentUser();
+    root.innerHTML = `
+      <div class="about">
+        <nav class="about-nav">
+          <a class="brand" href="#/landing"><div class="brand-logo"><img src="public/app%20icon.png" alt="SkillServe"></div><div><div class="brand-name">SkillServe</div><div class="brand-tag">Services Marketplace</div></div></a>
+          <div class="about-nav-links"><a href="#/landing">Home</a><a href="#/about">About</a><a href="#/contact" class="active">Contact</a></div>
+          <div class="flex gap-2">${u ? "" : `<a href="#/login" class="btn btn-ghost">Sign in</a><a href="#/register" class="btn btn-primary">Get started</a>`}</div>
+        </nav>
+        <header class="about-hero">
+          <span class="landing-badge">Contact Us</span>
+          <h1>Get in touch</h1>
+          <p>Have a question, suggestion, or partnership idea? We'd love to hear from you.</p>
+        </header>
+        <section class="landing-section">
+          <div class="landing-about-grid">
+            <div class="landing-about-card">
+              <h3>Reach us directly</h3>
+              <div class="contact-info">
+                <div class="contact-info-row"><span class="contact-info-ico">✉️</span><div><b>Email</b><a href="mailto:gxwthxmoff@gmail.com">gxwthxmoff@gmail.com</a></div></div>
+                <div class="contact-info-row"><span class="contact-info-ico">⏱️</span><div><b>Response time</b><span>Usually within 24 hours</span></div></div>
+                <div class="contact-info-row"><span class="contact-info-ico">👤</span><div><b>Built by</b><span>Gowtham S · <a href="https://www.linkedin.com/in/gowtham81126/" target="_blank" rel="noopener">LinkedIn</a></span></div></div>
+              </div>
+            </div>
+            <div class="landing-about-card">
+              <h3>Send a message</h3>
+              <form id="contact-form" novalidate>
+                <div class="field"><label>Name <span class="req">*</span></label><input type="text" id="cf-name" required></div>
+                <div class="field"><label>Email <span class="req">*</span></label><input type="email" id="cf-email" required></div>
+                <div class="field"><label>Subject <span class="muted">(optional)</span></label><input type="text" id="cf-subject"></div>
+                <div class="field"><label>Message <span class="req">*</span></label><textarea id="cf-message" required></textarea></div>
+                <button class="btn btn-primary btn-block" type="submit">Send Message</button>
+                <p class="contact-form-hint">This opens your email client with the message pre-filled.</p>
+              </form>
+            </div>
+          </div>
+        </section>
+        <footer class="landing-footer"><div>© ${new Date().getFullYear()} SkillServe</div><div class="flex gap-2"><a href="#/landing">Home</a><a href="#/about">About</a><a href="#/login">Sign in</a></div></footer>
+      </div>`;
+    root.querySelector("#contact-form").onsubmit = e => {
+      e.preventDefault();
+      const name = root.querySelector("#cf-name").value.trim();
+      const email = root.querySelector("#cf-email").value.trim();
+      const subject = root.querySelector("#cf-subject").value.trim();
+      const message = root.querySelector("#cf-message").value.trim();
+      if (!name || !email || !message) { UI.toast("Please fill in all required fields", "error"); return; }
+      const subj = subject || `SkillServe inquiry from ${name}`;
+      const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+      location.href = `mailto:gxwthxmoff@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    };
   },
 
   renderApp() {
