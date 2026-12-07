@@ -14,7 +14,7 @@ const Router = {
   },
 
   parse() {
-    const h = location.hash.replace(/^#/, "") || "/dashboard";
+    const h = location.hash.replace(/^#/, "") || "/landing";
     const [path, query] = h.split("?");
     const segs = path.split("/").filter(Boolean);
     return { route: "/" + segs[0], param: segs[1] || null, query };
@@ -176,11 +176,11 @@ const Router = {
         </section>
         <section class="landing-section">
           <div class="landing-founder">
-            <img class="avatar avatar-lg about-founder-photo" src="public/gowtham.jpg" alt="Gowtham">
+            <img class="avatar avatar-lg about-founder-photo" src="public/gowtham.jpg" alt="Gowtham S">
             <div class="landing-founder-copy">
-              <span class="landing-kicker">Built by Gowtham</span>
+              <span class="landing-kicker">Built by Gowtham S</span>
               <h3>Pre-final year student · Anna University affiliated college · 2026</h3>
-              <p>SkillServe was designed, developed, and deployed by Gowtham — driven by a passion for building accessible marketplace tools through clean, practical technology.</p>
+              <p>SkillServe was designed, developed, and deployed by Gowtham S — driven by a passion for building accessible marketplace tools through clean, practical technology.</p>
               <a class="btn btn-primary" href="https://www.linkedin.com/in/gowtham81126/" target="_blank" rel="noopener">Get in touch · LinkedIn</a>
             </div>
           </div>

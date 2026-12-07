@@ -27,7 +27,7 @@ const Charts = {
     const colors = ["#4f46e9", "#0ea5e9", "#7c3aed", "#16a34a", "#f59e0b", "#ec4899", "#64748b", "#14b8a6"];
     const bars = data.map((d, i) => {
       const x = pad + i * ((w - pad * 2) / data.length) + 4;
-      const bh = (d.value / max) * (h - 34);
+      const bh = (d.value / max) * (h - 48);
       const y = h - 26 - bh;
       return `<rect x="${x}" y="${y}" width="${bw}" height="${Math.max(bh, 2)}" rx="5" fill="${colors[i % colors.length]}">
         <title>${d.label}: ${d.value}</title></rect>
