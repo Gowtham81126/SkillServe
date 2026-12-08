@@ -186,18 +186,6 @@ Milestones provide clear progress checkpoints and help clients and freelancers c
 
 ---
 
-## 💬 Messaging & Notifications
-
-SkillServe provides communication features to simplify collaboration.
-
-- **One-to-One Messaging** – Direct communication between clients and freelancers.
-- **Team Group Chat** – Dedicated group conversations for collaborative projects.
-- **File Sharing** – Attach and share project-related files.
-- **Unread Message Indicators** – Identify unread conversations.
-- **Activity Notifications** – Receive updates about proposals, messages, reviews, and team activities.
-
----
-
 ## 🚀 Getting Started
 
 Follow these steps to run SkillServe locally.
