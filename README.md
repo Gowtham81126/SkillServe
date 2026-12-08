@@ -302,5 +302,5 @@ SkillServe automatically initializes sample user accounts when the application i
 <p align="center">
   <b>Developed by <a href="https://www.linkedin.com/in/gowtham81126/">Gowtham S</a></b>
   <br/>
-  © 2026 SkillServe.
+  © 2026 SkillServe
 </p>
