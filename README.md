@@ -45,6 +45,20 @@ With a unified workspace, role-based modes, collaborative project teams, messagi
 
 ---
 
+### 📸 Application Screenshots
+
+**Explore the SkillServe application interface.**
+
+### 🏠 Landing Page
+
+<img width="1897" height="867" alt="skillserve-landing" src="https://github.com/user-attachments/assets/42e94ef9-42e5-4420-8417-de67366cbef1" />
+
+### 📊 Dashboard
+
+<img width="1900" height="863" alt="skillserve-dashboard" src="https://github.com/user-attachments/assets/fc31cd9f-3a83-4f2f-808b-2ec4b63d121c" />
+
+---
+
 ## 🛠️ Tech Stack
 
 | Layer | Technology |
@@ -287,7 +301,7 @@ SkillServe automatically initializes sample user accounts when the application i
 ---
 
 <p align="center">
-  <b>Developed by <a href="https://www.linkedin.com/in/gowtham81126/">Gowtham</a></b>
+  <b>Developed by <a href="https://www.linkedin.com/in/gowtham81126/">Gowtham S</a></b>
   <br/>
   © 2026 SkillServe.
 </p>
