@@ -1,7 +1,5 @@
 # 🚀 SkillServe
 
-[![GitHub](https://img.shields.io/badge/GitHub-Gowtham81126%2FSkillServe-181717?logo=github)](https://github.com/Gowtham81126/SkillServe)
-
 
 SkillServe is a peer-to-peer freelancing and services marketplace that connects clients who need work done with freelancers who offer their skills and expertise. Clients can publish projects and microtasks, discover talented professionals, review proposals, and manage projects through structured milestones and deliverables.
 
