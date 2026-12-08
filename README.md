@@ -298,20 +298,8 @@ SkillServe automatically initializes sample user accounts when the application i
 
 ---
 
-## 📄 License
-
-This project is available for educational and development purposes. Add a `LICENSE` file to the repository to specify its distribution and usage terms.
-
----
-
 <p align="center">
-  <b>SkillServe – Connecting Skills with Opportunities.</b>
-  <br/>
-  Discover Talent. Collaborate. Grow Together. 🚀
-  <br/><br/>
-  <a href="https://github.com/Gowtham81126/SkillServe">GitHub Repository</a>
-  <br/><br/>
-  <b>Developed with ❤️ by <a href="https://www.linkedin.com/in/gowtham81126/">Gowtham</a></b>
+  <b>Developed by <a href="https://www.linkedin.com/in/gowtham81126/">Gowtham</a></b>
   <br/>
   © 2026 SkillServe. All Rights Reserved.
 </p>
