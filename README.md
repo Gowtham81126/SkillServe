@@ -46,8 +46,7 @@ With a unified workspace, role-based modes, collaborative project teams, messagi
 ---
 
 ### 📸 Application Screenshots
-
-**Explore the SkillServe application interface.**
+---
 
 ### 🏠 Landing Page
 
