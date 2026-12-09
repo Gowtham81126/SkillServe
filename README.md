@@ -287,18 +287,6 @@ SkillServe automatically initializes sample user accounts when the application i
 
 ---
 
-## 🔮 Future Enhancements
-
-- **Backend Integration** – Introduce a centralized backend with secure APIs and cloud database storage.
-- **Online Payment Gateway** – Integrate secure payment options for seamless client-to-freelancer transactions.
-- **AI-Based Freelancer Matching** – Recommend suitable freelancers based on project requirements, skills, experience, and ratings.
-- **Skill Assessment System** – Introduce skill-based tests and verified professional badges.
-- **Mobile Application** – Develop Android and iOS applications using React Native or Flutter.
-- **Cloud File Storage** – Support secure project document and deliverable storage.
-- **AI-Powered Project Assistance** – Help clients generate project descriptions, estimate budgets, and organize milestones.
-
----
-
 <p align="center">
   <b>Developed by Gowtham S</b>
   <br/>
